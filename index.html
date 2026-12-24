@@ -1,12 +1,106 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>星澜 - AI算法工程师</title>
+    <title>李欣润 — AI Agent 与工业算法工程师</title>
+    <meta
+      name="description"
+      content="李欣润（Xinrun Li）个人主页与简历。佛罗里达大学 ECE 硕士，专注 LLM Agent 系统架构、混合 RAG 检索与工业时序闭环控制算法落地。"
+    />
+    <meta property="og:title" content="Xinrun Li (李欣润) — AI Agent & Industrial Algorithm Engineer" />
+    <meta
+      property="og:description"
+      content="Production LLM Agent engineering, hybrid RAG, and industrial time-series closed-loop control."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="site-header" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-link" id="brand-link">
+          <span id="brand-name">李欣润</span>
+          <span class="brand-sub" id="brand-sub">XINRUN LI</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary"></nav>
+
+        <div class="nav-controls">
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn is-active" id="btn-lang-zh" data-lang="zh">中</button>
+            <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en">EN</button>
+          </div>
+          <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Toggle theme"></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="container">
+          <p class="hero-eyebrow" id="hero-eyebrow"></p>
+          <div class="hero-title-row">
+            <h1 class="hero-name" id="hero-name"></h1>
+            <p class="hero-role" id="hero-role"></p>
+          </div>
+          <p class="hero-summary" id="hero-summary"></p>
+
+          <div class="hero-actions" id="hero-actions"></div>
+
+          <div class="metrics-strip" id="hero-metrics"></div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-header" id="projects-header"></div>
+          <div class="projects-list" id="projects-list"></div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="container">
+          <div class="section-header" id="experience-header"></div>
+          <div class="experience-list" id="experience-list"></div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-header" id="skills-header"></div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="opensource" aria-labelledby="opensource-title">
+        <div class="container">
+          <div class="section-header" id="opensource-header"></div>
+          <div id="opensource-content"></div>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="container">
+          <div class="section-header" id="education-header"></div>
+          <div class="edu-grid" id="education-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner" id="footer-inner"></div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
