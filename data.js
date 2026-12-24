@@ -45,29 +45,7 @@ window.SITE_DATA = {
         emailCopied: "已复制邮箱",
         github: "GitHub 主页",
         viewProjects: "查看核心项目"
-      },
-      metrics: [
-        {
-          value: "100%",
-          label: "Agent 回归评测合规率",
-          detail: "40 题自动化轨迹与审批基线"
-        },
-        {
-          value: "12%",
-          label: "工业药剂综合成本节降",
-          detail: "单月节省药剂成本超 20 万元"
-        },
-        {
-          value: "99.5%",
-          label: "溶解氧闭环控制精度",
-          detail: "稳定落在目标值 ±0.2 mg/L 内"
-        },
-        {
-          value: "−26.8%",
-          label: "复杂诊断端到端耗时降低",
-          detail: "LLM 调用轮数由 9 轮降至 6 轮"
-        }
-      ]
+      }
     },
     sections: {
       projects: {
@@ -302,29 +280,7 @@ window.SITE_DATA = {
         emailCopied: "Email Copied",
         github: "GitHub Profile",
         viewProjects: "Explore Projects"
-      },
-      metrics: [
-        {
-          value: "100%",
-          label: "Agent Compliance Rate",
-          detail: "40-case trajectory & approval baseline"
-        },
-        {
-          value: "12%",
-          label: "Chemical Cost Reduction",
-          detail: ">200K CNY saved per month in production"
-        },
-        {
-          value: "99.5%",
-          label: "DO Control Precision",
-          detail: "Maintained within ±0.2 mg/L of target"
-        },
-        {
-          value: "−26.8%",
-          label: "Diagnostic Latency Cut",
-          detail: "Complex LLM turns reduced from 9 to 6"
-        }
-      ]
+      }
     },
     sections: {
       projects: {

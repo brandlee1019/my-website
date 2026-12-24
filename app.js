@@ -142,18 +142,6 @@
 
     document.getElementById("btn-copy-email").addEventListener("click", copyEmail);
 
-    document.getElementById("hero-metrics").innerHTML = t.hero.metrics
-      .map(
-        (m) => `
-        <div class="metric-item">
-          <span class="metric-value">${escapeHtml(m.value)}</span>
-          <span class="metric-label">${escapeHtml(m.label)}</span>
-          <span class="metric-detail">${escapeHtml(m.detail)}</span>
-        </div>
-      `
-      )
-      .join("");
-
     // Projects
     renderSectionHeader("projects-header", "projects-title", t.sections.projects);
     const projectsList = document.getElementById("projects-list");
