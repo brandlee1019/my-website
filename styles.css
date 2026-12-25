@@ -74,12 +74,12 @@ button {
    ========================================================================== */
 .page-shell {
   width: 100%;
-  max-width: 1760px;
+  max-width: 1640px;
   margin: 0 auto;
-  padding: 0 clamp(18px, 2.2vw, 36px);
+  padding: 0 clamp(22px, 3vw, 48px);
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  gap: 0 32px;
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 0 38px;
 }
 
 /* Left Sticky Sidebar */
@@ -260,7 +260,7 @@ html[lang="en"] .site-name {
 .content-col {
   padding: 48px 0 88px;
   border-left: 1px solid var(--line);
-  padding-left: clamp(24px, 2.5vw, 40px);
+  padding-left: clamp(28px, 3vw, 48px);
 }
 
 .section {
@@ -309,8 +309,8 @@ html[lang="en"] .sec-title {
 
 .proj-entry {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  gap: 16px 26px;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px 30px;
   padding: 48px 0;
   border-bottom: 1px solid var(--line);
 }
