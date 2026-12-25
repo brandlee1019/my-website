@@ -1612,6 +1612,330 @@ html[lang="en"] .cw-guide-title {
   }
 }
 
+/* ==========================================================================
+   Interactive 4-Step Fenton Process Visual Storyboard
+   ========================================================================== */
+:root {
+  --fn-good: #2a7a6c;
+  --fn-good-soft: rgba(42, 122, 108, 0.11);
+  --fn-blue: #3b6ea5;
+  --fn-blue-soft: rgba(59, 110, 165, 0.1);
+}
+
+[data-theme="dark"] {
+  --fn-good: #4cb5a3;
+  --fn-good-soft: rgba(76, 181, 163, 0.15);
+  --fn-blue: #6ea3db;
+  --fn-blue-soft: rgba(110, 163, 219, 0.14);
+}
+
+.fenton-slot {
+  margin-top: 26px;
+}
+
+.fn-storyboard {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fn-storyboard:hover {
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04), 0 16px 38px rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="dark"] .fn-storyboard {
+  background: #171716;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .fn-storyboard:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.fn-step-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #f8f8f7;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.065);
+}
+
+[data-theme="dark"] .fn-step-nav {
+  background: #1d1d1b;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.fn-step-tab {
+  border: 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.065);
+  background: transparent;
+  padding: 12px 15px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  transition: background-color 0.16s ease;
+}
+
+[data-theme="dark"] .fn-step-tab {
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+.fn-step-tab:last-child {
+  border-right: none;
+}
+
+.fn-step-tab:hover {
+  background: #efefec;
+}
+
+[data-theme="dark"] .fn-step-tab:hover {
+  background: #262624;
+}
+
+.fn-step-tab.is-active {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .fn-step-tab.is-active {
+  background: #171716;
+}
+
+.fn-step-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.fn-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.fn-step-tab.is-active .fn-step-num {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.fn-step-name {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.fn-step-tab.is-active .fn-step-name {
+  color: var(--ink);
+}
+
+.fn-stage {
+  padding: 22px 24px 18px;
+}
+
+.fn-card-inner {
+  animation: fn-fade 0.22s var(--ease);
+}
+
+@keyframes fn-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fn-diag-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.fn-diag-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+html[lang="en"] .fn-diag-title {
+  font-weight: 500;
+}
+
+.fn-diag-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.fn-svg-box {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  padding: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.fn-svg-box:hover {
+  border-color: var(--line-strong);
+}
+
+.fn-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fn-diag-caption {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.fn-diag-caption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.fn-diag-caption code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.fn-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.065);
+  background: #f8f8f7;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+[data-theme="dark"] .fn-foot {
+  background: #1d1d1b;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.fn-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.fn-arrow-btn {
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 6px;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+[data-theme="dark"] .fn-arrow-btn {
+  background: #252522;
+}
+
+.fn-arrow-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fn-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* SVG Typography & Interactive Hover Highlight */
+.fn-title { font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+.fn-sub { font-family: var(--font-sans); font-size: 11px; fill: var(--ink-secondary); }
+.fn-muted { font-family: var(--font-sans); font-size: 10.5px; fill: var(--ink-muted); }
+.fn-mono { font-family: var(--font-mono); font-size: 10.5px; fill: var(--ink-muted); }
+.fn-accent { font-family: var(--font-sans); font-size: 11px; font-weight: 600; fill: var(--accent); }
+.fn-good { font-family: var(--font-sans); font-size: 11px; font-weight: 600; fill: var(--fn-good); }
+.fn-blue { font-family: var(--font-sans); font-size: 11px; font-weight: 600; fill: var(--fn-blue); }
+
+.fn-box { fill: #ffffff; stroke: var(--line-strong); stroke-width: 1.2; transition: stroke 0.18s ease, stroke-width 0.18s ease, fill 0.18s ease; }
+[data-theme="dark"] .fn-box { fill: #1e1d1a; }
+.fn-box-soft { fill: var(--surface); stroke: var(--line); stroke-width: 1; transition: stroke 0.18s ease, stroke-width 0.18s ease; }
+.fn-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; transition: stroke-width 0.18s ease; }
+.fn-box-good { fill: var(--fn-good-soft); stroke: var(--fn-good); stroke-width: 1.3; transition: stroke-width 0.18s ease; }
+.fn-box-blue { fill: var(--fn-blue-soft); stroke: var(--fn-blue); stroke-width: 1.2; transition: stroke-width 0.18s ease; }
+
+.fn-wire { fill: none; stroke: var(--ink-muted); stroke-width: 1.4; }
+.fn-wire-accent { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.fn-wire-good { fill: none; stroke: var(--fn-good); stroke-width: 2; }
+.fn-wire-blue { fill: none; stroke: var(--fn-blue); stroke-width: 1.6; }
+.fn-wire-dash { fill: none; stroke: var(--ink-muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+
+.fn-node {
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s var(--ease);
+}
+
+.fn-node:hover {
+  filter: drop-shadow(0 3px 8px rgba(26, 25, 23, 0.12));
+}
+
+[data-theme="dark"] .fn-node:hover {
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+}
+
+.fn-node:hover .fn-box,
+.fn-node:hover .fn-box-soft {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.fn-node:hover .fn-box-accent,
+.fn-node:hover .fn-box-good,
+.fn-node:hover .fn-box-blue {
+  stroke-width: 1.9;
+}
+
+@media (max-width: 720px) {
+  .fn-step-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fn-step-tab {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.065);
+  }
+
+  .fn-stage {
+    padding: 16px 14px;
+  }
+
+  .fn-foot {
+    padding: 10px 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

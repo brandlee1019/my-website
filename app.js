@@ -163,6 +163,7 @@
             <p class="mod-panel" role="tabpanel" id="panel-${proj.id}">${esc(mod.detail)}</p>
             <div class="tech-line">${proj.tags.map(esc).join(" · ")}</div>
             ${proj.id === "wastewater-agent" ? '<div class="copilot-slot" id="copilot-slot"></div>' : ""}
+            ${proj.id === "fenton-dosing" ? '<div class="fenton-slot" id="fenton-slot"></div>' : ""}
           </div>
         </article>`;
       })
@@ -170,6 +171,9 @@
 
     if (window.WastewaterCopilotWidget) {
       window.WastewaterCopilotWidget.mount(document.getElementById("copilot-slot"), lang);
+    }
+    if (window.FentonStoryboardWidget) {
+      window.FentonStoryboardWidget.mount(document.getElementById("fenton-slot"), lang);
     }
 
     listProj.querySelectorAll(".mod-tab").forEach((btn) => {
