@@ -82,6 +82,7 @@ window.SITE_DATA = {
         title: "工业污水处理智能运维及工艺知识问答系统",
         role: "核心成员",
         period: "2026.05 – 2026.08",
+        repoUrl: "https://github.com/brandlee1019/wastewater-ai-copilot",
         overview:
           "工艺知识问答与智能运维一体化 Agent 平台。基于大型污水处理厂工艺文档与历史工况数据构建领域知识库，支持自然语言查询工艺规范与故障机理，并联动时序预测模型实现异常研判与参数调优推荐。",
         outcomes: [
@@ -226,7 +227,16 @@ window.SITE_DATA = {
       emptyDescription:
         "目前正在整理 AI Agent、RAG 评测流水线与机器学习相关代码仓库，上传至 GitHub 后将第一时间在此展示代码、架构说明与在线演示。",
       ctaLabel: "访问 GitHub (@brandlee1019)",
-      items: []
+      items: [
+        {
+          name: "wastewater-ai-copilot",
+          repoUrl: "https://github.com/brandlee1019/wastewater-ai-copilot",
+          description:
+            "工业污水处理智能运维与工艺知识问答 Agent 平台（LangGraph + MCP + Hybrid RAG + 写操作人工审批 + FastAPI/SSE + 自动化评测）。",
+          language: "Python",
+          tags: ["LangGraph", "MCP", "Hybrid RAG", "HITL", "FastAPI", "SSE", "Eval"]
+        }
+      ]
     },
     education: [
       {
@@ -317,6 +327,7 @@ window.SITE_DATA = {
         title: "Industrial Wastewater AI Operations & Process Copilot",
         role: "Core Member",
         period: "May 2026 – Aug 2026",
+        repoUrl: "https://github.com/brandlee1019/wastewater-ai-copilot",
         overview:
           "Production AI Agent platform uniting process knowledge Q&A with time-series anomaly diagnosis and setpoint recommendations, piloted across 3 large wastewater plants (8 process lines, 60+ engineers, 300+ daily calls).",
         outcomes: [
@@ -481,7 +492,16 @@ window.SITE_DATA = {
       emptyDescription:
         "I am currently packaging and uploading selected AI Agent, RAG evaluation, and machine learning projects to GitHub. They will appear here with architecture notes and code links once published.",
       ctaLabel: "Visit GitHub (@brandlee1019)",
-      items: []
+      items: [
+        {
+          name: "wastewater-ai-copilot",
+          repoUrl: "https://github.com/brandlee1019/wastewater-ai-copilot",
+          description:
+            "Industrial Wastewater AI Operations & Process Copilot (LangGraph + MCP + Hybrid RAG + HITL Safety + FastAPI/SSE + Eval).",
+          language: "Python",
+          tags: ["LangGraph", "MCP", "Hybrid RAG", "HITL", "FastAPI", "SSE", "Eval"]
+        }
+      ]
     },
     education: [
       {

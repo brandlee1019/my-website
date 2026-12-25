@@ -427,14 +427,49 @@ button {
   color: var(--ink-muted);
 }
 
+.project-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
 .project-title {
-  margin: 0 0 12px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(19px, 2.2vw, 22px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.35;
   color: var(--ink-primary);
+}
+
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.project-repo-link:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.project-repo-link svg {
+  width: 13px;
+  height: 13px;
 }
 
 .project-overview {

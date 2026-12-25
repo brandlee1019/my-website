@@ -159,7 +159,14 @@
             </div>
             <span class="project-period">${escapeHtml(proj.role)} · ${escapeHtml(proj.period)}</span>
           </div>
-          <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+          <div class="project-title-row">
+            <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+            ${
+              proj.repoUrl
+                ? `<a class="project-repo-link" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>${currentLang === "zh" ? "GitHub 仓库" : "Repository"}</span>${ICONS.external}</a>`
+                : ""
+            }
+          </div>
           <p class="project-overview">${escapeHtml(proj.overview)}</p>
 
           <div class="project-outcomes">
