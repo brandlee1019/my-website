@@ -257,14 +257,32 @@
     const secs = document.querySelectorAll("main section[id]");
     const links = document.querySelectorAll(".side-nav-link");
     if (!secs.length || !links.length) return;
+
+    const setActive = (id) => {
+      links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("data-sec") === id));
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        setActive(link.getAttribute("data-sec"));
+      });
+    });
+
     const onScroll = () => {
+      const atBottom =
+        window.innerHeight + Math.ceil(window.scrollY) >= document.documentElement.scrollHeight - 40;
+      if (atBottom) {
+        setActive(secs[secs.length - 1].id);
+        return;
+      }
       let cur = secs[0].id;
-      const y = window.scrollY + 140;
+      const y = window.scrollY + 160;
       secs.forEach((s) => {
         if (s.offsetTop <= y) cur = s.id;
       });
-      links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("data-sec") === cur));
+      setActive(cur);
     };
+
     window.removeEventListener("scroll", window._xinrunSpy);
     window._xinrunSpy = onScroll;
     window.addEventListener("scroll", onScroll, { passive: true });
