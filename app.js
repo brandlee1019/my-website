@@ -162,10 +162,15 @@
             </div>
             <p class="mod-panel" role="tabpanel" id="panel-${proj.id}">${esc(mod.detail)}</p>
             <div class="tech-line">${proj.tags.map(esc).join(" · ")}</div>
+            ${proj.id === "wastewater-agent" ? '<div class="copilot-slot" id="copilot-slot"></div>' : ""}
           </div>
         </article>`;
       })
       .join("");
+
+    if (window.WastewaterCopilotWidget) {
+      window.WastewaterCopilotWidget.mount(document.getElementById("copilot-slot"), lang);
+    }
 
     listProj.querySelectorAll(".mod-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
