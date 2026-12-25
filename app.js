@@ -116,49 +116,53 @@
     // Projects
     const listProj = document.getElementById("list-projects");
     listProj.innerHTML = t.projects
-      .map((proj) => {
+      .map((proj, pIdx) => {
         const idx = activeTabs[proj.id] || 0;
         const mod = proj.modules[idx] || proj.modules[0];
+        const num = String(pIdx + 1).padStart(2, "0");
         return `
         <article class="proj-entry" data-proj="${proj.id}">
-          <div class="proj-meta">
+          <div class="proj-aside">
+            <span class="proj-num">${num}</span>
             <span class="proj-role">${esc(proj.role)}</span>
-            <span>${esc(proj.period)}</span>
+            <span class="proj-period">${esc(proj.period)}</span>
           </div>
-          <div class="proj-header-row">
-            <h3 class="proj-title">${esc(proj.title)}</h3>
-            ${
-              proj.repoUrl
-                ? `<a class="repo-link" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer">${esc(proj.repoLabel)}</a>`
-                : ""
-            }
+          <div class="proj-body">
+            <div class="proj-header-row">
+              <h3 class="proj-title">${esc(proj.title)}</h3>
+              ${
+                proj.repoUrl
+                  ? `<a class="repo-link" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer">${esc(proj.repoLabel)}</a>`
+                  : ""
+              }
+            </div>
+            <p class="proj-overview">${esc(proj.overview)}</p>
+            <div class="outcomes-bar">
+              ${proj.outcomes
+                .map(
+                  (o) => `
+                <div class="outcome-item">
+                  <span class="outcome-val">${esc(o.value)}</span>
+                  <span class="outcome-desc">${esc(o.label)}</span>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+            <div class="mod-tabs" role="tablist">
+              ${proj.modules
+                .map(
+                  (m, i) => `
+                <button type="button" role="tab" aria-selected="${i === idx}" class="mod-tab ${i === idx ? "is-active" : ""}" data-proj="${proj.id}" data-idx="${i}">
+                  ${esc(m.title)}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+            <p class="mod-panel" role="tabpanel" id="panel-${proj.id}">${esc(mod.detail)}</p>
+            <div class="tech-line">${proj.tags.map(esc).join(" · ")}</div>
           </div>
-          <p class="proj-overview">${esc(proj.overview)}</p>
-          <div class="outcomes-bar">
-            ${proj.outcomes
-              .map(
-                (o) => `
-              <div class="outcome-item">
-                <span class="outcome-val">${esc(o.value)}</span>
-                <span class="outcome-desc">${esc(o.label)}</span>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-          <div class="mod-tabs" role="tablist">
-            ${proj.modules
-              .map(
-                (m, i) => `
-              <button type="button" role="tab" aria-selected="${i === idx}" class="mod-tab ${i === idx ? "is-active" : ""}" data-proj="${proj.id}" data-idx="${i}">
-                ${esc(m.title)}
-              </button>
-            `
-              )
-              .join("")}
-          </div>
-          <p class="mod-panel" role="tabpanel" id="panel-${proj.id}">${esc(mod.detail)}</p>
-          <div class="tech-line">${proj.tags.map(esc).join(" · ")}</div>
         </article>`;
       })
       .join("");

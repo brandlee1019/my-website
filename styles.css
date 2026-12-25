@@ -301,31 +301,48 @@ html[lang="en"] .sec-title {
   color: var(--ink-muted);
 }
 
-/* Projects */
+/* Projects — Borderless Swiss Numbered Split Entries */
 #list-projects {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  margin-top: 24px;
 }
 
 .proj-entry {
-  padding: 30px 34px;
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 16px 36px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.proj-meta {
+.proj-entry:first-child {
+  padding-top: 36px;
+}
+
+.proj-entry:last-child {
+  border-bottom: none;
+  padding-bottom: 16px;
+}
+
+.proj-aside {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 16px;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.proj-num {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink-muted);
+  opacity: 0.65;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--accent);
+  min-width: 34px;
 }
 
 .proj-role {
@@ -333,6 +350,17 @@ html[lang="en"] .sec-title {
   font-size: 13px;
   font-weight: 500;
   color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.proj-period {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.proj-body {
+  min-width: 0;
 }
 
 .proj-header-row {
@@ -377,21 +405,21 @@ html[lang="en"] .proj-title {
 }
 
 .proj-overview {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   font-size: 14.8px;
-  line-height: 1.8;
+  line-height: 1.82;
   color: var(--ink-secondary);
 }
 
-/* Quiet Tabular Outcomes Bar */
+/* Hairline Tabular Outcomes Row (No Boxy Fill) */
 .outcomes-bar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px 24px;
-  padding: 16px 20px;
+  gap: 14px 24px;
+  padding: 14px 0;
   margin-bottom: 22px;
-  background: var(--surface);
-  border-radius: 6px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .outcome-item {
@@ -711,7 +739,27 @@ html[lang="en"] .exp-company {
   }
 
   .proj-entry {
-    padding: 22px 20px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 36px 0;
+  }
+
+  .proj-aside {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .proj-num {
+    font-size: 24px;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+    min-width: auto;
+  }
+
+  .proj-role {
+    margin-bottom: 0;
   }
 
   .cap-row {
