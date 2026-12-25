@@ -11,21 +11,19 @@ Modern minimalist bilingual (中文 / English) personal resume and engineering p
 
 ## Adding GitHub Open-Source Projects Later
 
-Open `data.js` and add items to `SITE_DATA.zh.openSource.items` and `SITE_DATA.en.openSource.items`:
+Open `data.js` and add items to `SITE_DATA.zh.opensource` and `SITE_DATA.en.opensource`:
 
 ```js
-items: [
+opensource: [
   {
     name: "my-agent-project",
     repoUrl: "https://github.com/brandlee1019/my-agent-project",
-    description: "Short description of the project.",
     language: "Python",
+    description: "Short description of the project.",
     tags: ["LangGraph", "MCP", "RAG"]
   }
 ]
 ```
-
-The **Open Source** section automatically switches from the placeholder banner to a responsive repository grid as soon as `items` is non-empty.
 
 ## Deploying to Cloudflare Pages (`xinrun.win`)
 
