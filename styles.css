@@ -5,32 +5,34 @@
 
 :root {
   --bg: #faf9f5;
+  --card-bg: #fdfcf9;
   --surface: #f2efe9;
   --surface-hover: #ece8df;
   --ink: #1a1917;
   --ink-secondary: #525049;
   --ink-muted: #827f76;
   --line: rgba(26, 25, 23, 0.11);
-  --line-strong: rgba(26, 25, 23, 0.24);
+  --line-strong: rgba(26, 25, 23, 0.22);
   --accent: #b85334;
   --accent-soft: rgba(184, 83, 52, 0.08);
 
   --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif;
   --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
   --bg: #151513;
-  --surface: #1d1c19;
-  --surface-hover: #24231f;
+  --card-bg: #1a1916;
+  --surface: #21201c;
+  --surface-hover: #282622;
   --ink: #f2efe8;
   --ink-secondary: #b7b3a8;
   --ink-muted: #858176;
   --line: rgba(242, 239, 232, 0.11);
-  --line-strong: rgba(242, 239, 232, 0.24);
+  --line-strong: rgba(242, 239, 232, 0.22);
   --accent: #df7b58;
   --accent-soft: rgba(223, 123, 88, 0.12);
 }
@@ -71,12 +73,13 @@ button {
    Split-Column Architectural Shell
    ========================================================================== */
 .page-shell {
-  max-width: 1180px;
+  width: 100%;
+  max-width: 1520px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 clamp(24px, 4vw, 64px);
   display: grid;
-  grid-template-columns: 310px minmax(0, 1fr);
-  gap: 0 64px;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 0 44px;
 }
 
 /* Left Sticky Sidebar */
@@ -84,7 +87,7 @@ button {
   position: sticky;
   top: 0;
   height: 100vh;
-  padding: 52px 0 40px;
+  padding: 48px 0 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -99,8 +102,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 24px;
-  margin-bottom: 32px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -114,15 +117,16 @@ button {
 .controls {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .text-toggle {
   border: 0;
   background: transparent;
   padding: 2px 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--ink-muted);
   transition: color 0.18s ease;
 }
@@ -145,7 +149,7 @@ button {
 .site-name {
   margin: 0 0 8px;
   font-family: var(--font-serif);
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -153,21 +157,21 @@ button {
 }
 
 html[lang="en"] .site-name {
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
 
 .site-role {
-  margin: 0 0 18px;
-  font-size: 14.5px;
+  margin: 0 0 16px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--accent);
 }
 
 .site-bio {
-  margin: 0 0 36px;
-  font-size: 14px;
+  margin: 0 0 32px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: var(--ink-secondary);
 }
@@ -176,13 +180,13 @@ html[lang="en"] .site-name {
 .side-nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .side-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   font-size: 13.5px;
   color: var(--ink-muted);
   padding: 3px 0;
@@ -194,7 +198,7 @@ html[lang="en"] .site-name {
 }
 
 .side-nav-bar {
-  width: 16px;
+  width: 14px;
   height: 1px;
   background: var(--line-strong);
   transition: width 0.25s var(--ease), background-color 0.25s ease;
@@ -212,27 +216,28 @@ html[lang="en"] .site-name {
 }
 
 .side-nav-link.is-active .side-nav-bar {
-  width: 34px;
+  width: 28px;
   background: var(--accent);
 }
 
 /* Sidebar Footer Links */
 .sidebar-footer {
-  padding-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .contact-action {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   border: 0;
   background: transparent;
   padding: 4px 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-secondary);
   text-align: left;
   transition: color 0.18s ease;
@@ -243,18 +248,19 @@ html[lang="en"] .site-name {
 }
 
 .contact-hint {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
    Right Scrollable Editorial Content
    ========================================================================== */
 .content-col {
-  padding: 52px 0 88px;
+  padding: 48px 0 88px;
   border-left: 1px solid var(--line);
-  padding-left: 56px;
+  padding-left: clamp(32px, 3.5vw, 56px);
 }
 
 .section {
@@ -296,13 +302,18 @@ html[lang="en"] .sec-title {
 }
 
 /* Projects */
-.proj-entry {
-  padding: 32px 0;
-  border-bottom: 1px solid var(--line);
+#list-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 24px;
 }
 
-.proj-entry:last-child {
-  border-bottom: none;
+.proj-entry {
+  padding: 30px 34px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 .proj-meta {
@@ -311,13 +322,16 @@ html[lang="en"] .sec-title {
   justify-content: space-between;
   align-items: baseline;
   gap: 8px 16px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ink-muted);
 }
 
 .proj-role {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--accent);
 }
 
@@ -649,8 +663,8 @@ html[lang="en"] .exp-company {
   border-radius: 6px;
   background: var(--ink);
   color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -694,6 +708,10 @@ html[lang="en"] .exp-company {
     border-left: none;
     padding-left: 0;
     padding-top: 40px;
+  }
+
+  .proj-entry {
+    padding: 22px 20px;
   }
 
   .cap-row {
