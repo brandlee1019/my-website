@@ -117,8 +117,6 @@
     const listProj = document.getElementById("list-projects");
     listProj.innerHTML = t.projects
       .map((proj, pIdx) => {
-        const idx = activeTabs[proj.id] || 0;
-        const mod = proj.modules[idx] || proj.modules[0];
         const num = String(pIdx + 1).padStart(2, "0");
         return `
         <article class="proj-entry" data-proj="${proj.id}">
@@ -149,18 +147,21 @@
                 )
                 .join("")}
             </div>
-            <div class="mod-tabs" role="tablist">
+            <div class="mod-index-list">
               ${proj.modules
                 .map(
                   (m, i) => `
-                <button type="button" role="tab" aria-selected="${i === idx}" class="mod-tab ${i === idx ? "is-active" : ""}" data-proj="${proj.id}" data-idx="${i}">
-                  ${esc(m.title)}
-                </button>
+                <div class="mod-index-row">
+                  <div class="mod-index-key">
+                    <span class="mod-index-num">${String(i + 1).padStart(2, "0")}</span>
+                    <span>${esc(m.title)}</span>
+                  </div>
+                  <p class="mod-index-val">${esc(m.detail)}</p>
+                </div>
               `
                 )
                 .join("")}
             </div>
-            <p class="mod-panel" role="tabpanel" id="panel-${proj.id}">${esc(mod.detail)}</p>
             <div class="tech-line">${proj.tags.map(esc).join(" · ")}</div>
             ${proj.id === "wastewater-agent" ? '<div class="copilot-slot" id="copilot-slot"></div>' : ""}
             ${proj.id === "fenton-dosing" ? '<div class="fenton-slot" id="fenton-slot"></div>' : ""}
@@ -175,22 +176,6 @@
     if (window.FentonStoryboardWidget) {
       window.FentonStoryboardWidget.mount(document.getElementById("fenton-slot"), lang);
     }
-
-    listProj.querySelectorAll(".mod-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pid = btn.getAttribute("data-proj");
-        const i = Number(btn.getAttribute("data-idx"));
-        activeTabs[pid] = i;
-        const proj = DATA[lang].projects.find((x) => x.id === pid);
-        if (!proj) return;
-        const entry = btn.closest(".proj-entry");
-        entry.querySelectorAll(".mod-tab").forEach((b, j) => {
-          b.classList.toggle("is-active", j === i);
-          b.setAttribute("aria-selected", String(j === i));
-        });
-        entry.querySelector("#panel-" + pid).textContent = proj.modules[i].detail;
-      });
-    });
 
     // Experience
     const colon = lang === "zh" ? "：" : ": ";
